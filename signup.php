@@ -10,9 +10,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $address = $_POST['address'];
 
     $sql = "INSERT INTO users (username, password, full_name, email, phone, address) 
-            VALUES ('$username', '$password', '$full_name', '$email', '$phone', '$address')";
+            VALUES (?, ?, ?, ?, ?, ?)";
+    $stmt = mysqli_prepare($conn, $sql);
+    mysqli_stmt_bind_param($stmt, "ssssss", $username, $password, $full_name, $email, $phone, $address);
     
-    if (mysqli_query($conn, $sql)) {
+    if (mysqli_stmt_execute($stmt)) {
+        mysqli_stmt_close($stmt);
         header("Location: login.php");
         exit();
     } else {
